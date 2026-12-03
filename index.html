@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f8f6" />
+  <meta name="description" content="Dani — Marketing professional and aspiring web developer." />
+  <title>Dani. — Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f8f6;
+      --surface: #ffffff;
+      --text: #171717;
+      --muted: #737373;
+      --line: #e4e4e0;
+      --accent: #39734c;
+      --max-width: 760px;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #171717;
+      --surface: #202020;
+      --text: #f4f4f0;
+      --muted: #a1a1a1;
+      --line: #363636;
+      --accent: #8bc49a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s ease, color .2s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { opacity: .65; }
+    button { color: inherit; font: inherit; }
+    .container { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: -.07em; }
+    .logo span { color: var(--muted); }
+    .nav-right, .nav-links { display: flex; align-items: center; }
+    .nav-right { gap: 25px; }
+    .nav-links { gap: 24px; }
+    .nav-links a { color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--text); opacity: 1; }
+    .theme-toggle, .menu-toggle {
+      display: inline-grid; place-items: center; width: 34px; height: 34px;
+      padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+    }
+    .theme-toggle:hover, .menu-toggle:hover { background: var(--line); }
+    .menu-toggle { display: none; }
+    main { padding-bottom: 40px; }
+    .hero { padding: 112px 0 104px; }
+    .eyebrow { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h1 { max-width: 680px; margin: 22px 0 20px; font-size: clamp(38px, 7vw, 64px); font-weight: 500; letter-spacing: -.065em; line-height: 1.12; }
+    .hero-copy { max-width: 510px; margin-bottom: 25px; color: var(--muted); font-size: 16px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .text-link span { transition: transform .2s ease; }
+    .text-link:hover span { transform: translate(3px, -3px); }
+    .section { padding: 66px 0; border-top: 1px solid var(--line); }
+    .section-heading { margin: 13px 0 20px; font-size: clamp(25px, 4vw, 34px); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; }
+    .prose { max-width: 610px; color: var(--muted); }
+    .prose p:last-child { margin-bottom: 0; }
+    .project-list, .article-list { margin-top: 28px; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .list-item:first-child { border-top: 1px solid var(--line); }
+    .item-title { display: block; margin-bottom: 3px; font-size: 15px; font-weight: 600; }
+    .item-meta { display: block; color: var(--muted); font-size: 12px; }
+    .item-arrow { color: var(--muted); font-size: 18px; }
+    .tools { max-width: 600px; color: var(--muted); }
+    .contact { padding-bottom: 82px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 25px; }
+    .contact-links a { font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 640px) {
+      .container { width: min(var(--max-width), calc(100% - 40px)); }
+      .nav { min-height: 64px; }
+      .nav-right { gap: 8px; }
+      .menu-toggle { display: inline-grid; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        padding: 18px 20px 22px; background: var(--bg); border-bottom: 1px solid var(--line);
+        align-items: flex-start; flex-direction: column; gap: 15px;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { font-size: 14px; }
+      .hero { padding: 86px 0 78px; }
+      .section { padding: 52px 0; }
+      .list-item { gap: 12px; }
+      .footer-inner { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="Dani home">dani<span>.</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" id="navigation" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#articles">Articles</a>
+          <a href="#tools">Tools</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch theme">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="eyebrow">Hello, I'm Dani — 2026</div>
+      <h1>Marketing professional &amp; aspiring web developer.</h1>
+      <p class="hero-copy">I explore ideas, build digital experiences, and create solutions to everyday problems.</p>
+      <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="section" id="about">
+      <div class="eyebrow">01 / About</div>
+      <h2 class="section-heading">A little about me.</h2>
+      <div class="prose">
+        <p>I'm Dani, working in marketing while exploring web development. I enjoy learning technology, building useful tools, and turning ideas into practical solutions.</p>
+        <p>My interests include digital products, marketing strategy, software development, and productivity.</p>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="eyebrow">02 / Selected work</div>
+      <h2 class="section-heading">Things I've built.</h2>
+      <div class="project-list">
+        <a class="list-item" href="#contact">
+          <span><span class="item-title">Personal CRM</span><span class="item-meta">Customer management · Fullstack application</span></span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="list-item" href="#contact">
+          <span><span class="item-title">Marketing Workspace</span><span class="item-meta">Productivity · Internal tools</span></span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="list-item" href="#contact">
+          <span><span class="item-title">Web Experiments</span><span class="item-meta">Development · Learning projects</span></span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="eyebrow">03 / Articles</div>
+      <h2 class="section-heading">Thoughts &amp; writings.</h2>
+      <div class="article-list">
+        <a class="list-item" href="#contact">
+          <span><span class="item-title">Learning to build useful software</span><span class="item-meta">Development · 5 min read</span></span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="list-item" href="#contact">
+          <span><span class="item-title">The intersection of marketing and technology</span><span class="item-meta">Marketing · 4 min read</span></span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="list-item" href="#contact">
+          <span><span class="item-title">Building better personal workflows</span><span class="item-meta">Productivity · 3 min read</span></span>
+          <span class="item-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="eyebrow">04 / Tools</div>
+      <h2 class="section-heading">Tools I work with.</h2>
+      <p class="tools">SvelteKit · JavaScript · TypeScript · PostgreSQL · Prisma · Git · CSS</p>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="eyebrow">05 / Contact</div>
+      <h2 class="section-heading">Let's connect.</h2>
+      <div class="prose"><p>Have a project, an idea, or just want to talk? Feel free to reach out.</p></div>
+      <div class="contact-links">
+        <a href="mailto:hello@example.com">Email ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Dani.</span>
+      <span>Built with simplicity.</span>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const menuToggle = document.getElementById('menuToggle');
+    const navigation = document.getElementById('navigation');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      themeIcon.innerHTML = isDark
+        ? '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#171717' : '#f8f8f6');
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    setTheme(savedTheme || preferredTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('is-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
