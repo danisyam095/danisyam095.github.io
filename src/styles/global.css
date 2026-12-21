@@ -57,7 +57,7 @@
   }
 
   button {
-    @apply text-inherit font-inherit;
+    @apply text-inherit font-[inherit];
   }
 
   h1,
