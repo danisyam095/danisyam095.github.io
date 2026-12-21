@@ -28,7 +28,7 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'sho
 
     <section class="section" id="work">
       <div class="eyebrow">02 / Selected work</div>
-      <h2 class="section-heading">Things I'm building.</h2>
+      <h2 class="section-heading">Things I've built.</h2>
       <div class="project-list">
         {projects.map((project) => (
           <a class="list-item" href={project.data.url ?? '#contact'}>
@@ -52,7 +52,20 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'sho
           ))}
         </div>
       ) : (
-        <p class="prose empty-state">The first article is on its way. Check back soon.</p>
+        <div class="article-list">
+          <a class="list-item" href="/articles/">
+            <span><span class="item-title">Learning to build useful software</span><span class="item-meta">Development · Planned</span></span>
+            <span class="item-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="list-item" href="/articles/">
+            <span><span class="item-title">The intersection of marketing and technology</span><span class="item-meta">Marketing · Planned</span></span>
+            <span class="item-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="list-item" href="/articles/">
+            <span><span class="item-title">Building better personal workflows</span><span class="item-meta">Productivity · Planned</span></span>
+            <span class="item-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       )}
       <a class="text-link section-more" href="/articles/">All articles <span aria-hidden="true">→</span></a>
     </section>
@@ -60,7 +73,7 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'sho
     <section class="section" id="tools">
       <div class="eyebrow">04 / Tools</div>
       <h2 class="section-heading">Tools I work with.</h2>
-      <p class="tools">Astro · SvelteKit · TypeScript · JavaScript · Flutter · Dart · Rust · PostgreSQL · Drizzle · Git · CSS</p>
+      <p class="tools">Astro · SvelteKit · TypeScript · JavaScript · PostgreSQL · Drizzle · Git · CSS</p>
     </section>
 
     <section class="section contact" id="contact">
