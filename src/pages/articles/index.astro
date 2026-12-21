@@ -6,12 +6,12 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const dateLabel = (date: Date) => date.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<BaseLayout title="Artikel — Dani." description="Catatan, ide, dan artikel dari Dani.">
+<BaseLayout title="Tulisan — Dani." description="Catatan Dani seputar marketing, teknologi, dan hal-hal yang sedang dipelajari.">
   <main class="container page-main">
     <section class="page-intro">
       <div class="eyebrow">Tulisan / Arsip</div>
-      <h1 class="page-title">Pemikiran &amp; tulisan.</h1>
-      <p class="hero-copy">Catatan tentang teknologi, pemasaran, membangun hal yang bermanfaat, dan berbagai hal yang saya pelajari.</p>
+      <h1 class="page-title">Catatan dan cerita.</h1>
+      <p class="hero-copy">Tempat saya berbagi hal yang sedang dipelajari, ide yang sedang dicoba, dan pengalaman seputar marketing serta teknologi.</p>
     </section>
     <section class="section page-section">
       {articles.length > 0 ? (
@@ -20,7 +20,7 @@ const dateLabel = (date: Date) => date.toLocaleDateString('id-ID', { year: 'nume
             <a class="list-item" href={`/articles/${article.id}/`}>
               <span>
                 <span class="item-title">{article.data.title}</span>
-                <span class="item-meta">{article.data.category ?? 'Tulisan'} · {dateLabel(article.data.pubDate)}</span>
+                <span class="item-meta">{article.data.category ?? 'Catatan'} · {dateLabel(article.data.pubDate)}</span>
                 <span class="item-description">{article.data.description}</span>
               </span>
               <span class="item-arrow" aria-hidden="true">↗</span>
@@ -28,7 +28,7 @@ const dateLabel = (date: Date) => date.toLocaleDateString('id-ID', { year: 'nume
           ))}
         </div>
       ) : (
-        <p class="prose empty-state">Belum ada artikel yang diterbitkan. Tulisan baru akan muncul di sini.</p>
+        <p class="prose empty-state">Belum ada tulisan di sini. Nanti, catatan dan hal baru yang saya pelajari akan muncul di halaman ini.</p>
       )}
     </section>
     <a class="text-link back-link" href="/">← Kembali ke beranda</a>
