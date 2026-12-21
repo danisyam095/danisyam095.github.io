@@ -1,11 +1,101 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  siAndroid,
+  siArchlinux,
+  siAstro,
+  siCloudflare,
+  siDart,
+  siDrizzle,
+  siFlutter,
+  siGit,
+  siGithub,
+  siGitbook,
+  siHostinger,
+  siHtml5,
+  siJavascript,
+  siKotlin,
+  siNeon,
+  siNiri,
+  siNotion,
+  siPostgresql,
+  siRailway,
+  siRust,
+  siShadcnui,
+  siSvelte,
+  siTailwindcss,
+  siTypescript,
+  siWayland,
+} from 'simple-icons';
+
 
 const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 const dateLabel = (date: Date) => date.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+
+const stackGroups = [
+  {
+    title: 'Web & UI',
+    items: [
+      { name: 'Astro', icon: siAstro },
+      { name: 'SvelteKit', icon: siSvelte },
+      { name: 'Tailwind CSS', icon: siTailwindcss },
+      { name: 'JavaScript', icon: siJavascript },
+      { name: 'TypeScript', icon: siTypescript },
+      { name: 'HTML', icon: siHtml5 },
+      { name: 'shadcn-svelte', icon: siShadcnui },
+    ],
+  },
+  {
+    title: 'Aplikasi mobile',
+    items: [
+      { name: 'Flutter', icon: siFlutter },
+      { name: 'Dart', icon: siDart },
+      { name: 'Kotlin', icon: siKotlin },
+      { name: 'Android', icon: siAndroid },
+      { name: 'CameraX' },
+    ],
+  },
+  {
+    title: 'Database',
+    items: [
+      { name: 'PostgreSQL', icon: siPostgresql },
+      { name: 'pgAdmin' },
+    ],
+  },
+  {
+    title: 'Linux & desktop',
+    items: [
+      { name: 'Arch Linux', icon: siArchlinux },
+      { name: 'Wayland', icon: siWayland },
+      { name: 'Niri', icon: siNiri },
+      { name: 'Quickshell' },
+    ],
+  },
+  {
+    title: 'Workflow',
+    items: [
+      { name: 'Git', icon: siGit },
+      { name: 'GitHub', icon: siGithub },
+      { name: 'GitBook', icon: siGitbook },
+      { name: 'Notion', icon: siNotion },
+    ],
+  },
+];
+
+const exploring = [
+  { name: 'Rust', icon: siRust },
+  { name: 'Smithay' },
+  { name: 'Drizzle ORM', icon: siDrizzle },
+  { name: 'Cloudflare Workers', icon: siCloudflare },
+  { name: 'Cloudflare R2', icon: siCloudflare },
+  { name: 'Hyperdrive', icon: siCloudflare },
+  { name: 'Neon', icon: siNeon },
+  { name: 'Railway', icon: siRailway },
+  { name: 'Hostinger', icon: siHostinger },
+];
 ---
 <BaseLayout>
   <main id="home" class="container">
@@ -76,98 +166,51 @@ const dateLabel = (date: Date) => date.toLocaleDateString('id-ID', { month: 'sho
 
     <section class="section" id="tools">
       <div class="eyebrow">04 / Tools &amp; Teknologi</div>
-      <h2 class="section-heading">Teknologi yang saya pakai dan pelajari.</h2>
-      <p class="tools-intro">Dari bikin website dan aplikasi mobile, mengelola database, sampai ngulik Linux. Ini beberapa teknologi yang pernah saya gunakan dalam proyek atau sedang saya dalami.</p>
+      <h2 class="section-heading">Yang saya pakai buat berkarya.</h2>
+      <p class="tools-intro">Dari bikin website dan aplikasi, mengelola data, sampai ngulik Linux. Ini beberapa teknologi yang pernah saya pakai dan yang masih saya pelajari.</p>
 
-      <div class="tool-groups">
-        <div class="tool-group">
-          <div class="tool-group-heading">
-            <h3 class="tool-group-title">Web &amp; UI</h3>
-            <span class="tool-group-index">01</span>
+      <div class="stack-list">
+        {stackGroups.map((group, index) => (
+          <div class="stack-row">
+            <div class="stack-label">
+              <span class="stack-index">0{index + 1}</span>
+              <h3>{group.title}</h3>
+            </div>
+            <div class="stack-items">
+              {group.items.map((tool) => (
+                <span class="stack-item">
+                  {tool.icon && (
+                    <svg class="stack-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d={tool.icon.path} />
+                    </svg>
+                  )}
+                  <span>{tool.name}</span>
+                </span>
+              ))}
+            </div>
           </div>
-          <div class="tool-items">
-            <span class="tool-chip"><span class="tool-mark">A</span>Astro</span>
-            <span class="tool-chip"><span class="tool-mark">S</span>SvelteKit</span>
-            <span class="tool-chip"><span class="tool-mark">Tw</span>Tailwind CSS</span>
-            <span class="tool-chip"><span class="tool-mark">JS</span>JavaScript</span>
-            <span class="tool-chip"><span class="tool-mark">TS</span>TypeScript</span>
-            <span class="tool-chip"><span class="tool-mark">5</span>HTML</span>
-            <span class="tool-chip"><span class="tool-mark">3</span>CSS</span>
-            <span class="tool-chip"><span class="tool-mark">Sh</span>shadcn-svelte</span>
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <div class="tool-group-heading">
-            <h3 class="tool-group-title">Aplikasi mobile</h3>
-            <span class="tool-group-index">02</span>
-          </div>
-          <div class="tool-items">
-            <span class="tool-chip"><span class="tool-mark">F</span>Flutter</span>
-            <span class="tool-chip"><span class="tool-mark">D</span>Dart</span>
-            <span class="tool-chip"><span class="tool-mark">K</span>Kotlin</span>
-            <span class="tool-chip"><span class="tool-mark">An</span>Android</span>
-            <span class="tool-chip"><span class="tool-mark">Cx</span>CameraX</span>
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <div class="tool-group-heading">
-            <h3 class="tool-group-title">Database &amp; data</h3>
-            <span class="tool-group-index">03</span>
-          </div>
-          <div class="tool-items">
-            <span class="tool-chip"><span class="tool-mark">PG</span>PostgreSQL</span>
-            <span class="tool-chip"><span class="tool-mark">pg</span>pgAdmin</span>
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <div class="tool-group-heading">
-            <h3 class="tool-group-title">Linux &amp; desktop</h3>
-            <span class="tool-group-index">04</span>
-          </div>
-          <div class="tool-items">
-            <span class="tool-chip"><span class="tool-mark">A</span>Arch Linux</span>
-            <span class="tool-chip"><span class="tool-mark">W</span>Wayland</span>
-            <span class="tool-chip"><span class="tool-mark">N</span>Niri</span>
-            <span class="tool-chip"><span class="tool-mark">Q</span>Quickshell</span>
-          </div>
-        </div>
-
-        <div class="tool-group">
-          <div class="tool-group-heading">
-            <h3 class="tool-group-title">Workflow &amp; kolaborasi</h3>
-            <span class="tool-group-index">05</span>
-          </div>
-          <div class="tool-items">
-            <span class="tool-chip"><span class="tool-mark">Git</span>Git</span>
-            <span class="tool-chip"><span class="tool-mark">GH</span>GitHub</span>
-            <span class="tool-chip"><span class="tool-mark">Gb</span>GitBook</span>
-            <span class="tool-chip"><span class="tool-mark">N</span>Notion</span>
-          </div>
-        </div>
+        ))}
       </div>
 
-      <div class="tool-exploration">
-        <div class="tool-group-heading">
-          <h3 class="tool-group-title">Lagi saya dalami</h3>
-          <span class="tool-group-note">Eksperimen &amp; eksplorasi</span>
+      <div class="stack-learning">
+        <div class="stack-label">
+          <span class="stack-index">↗</span>
+          <h3>Masih saya dalami</h3>
         </div>
-        <div class="tool-exploration-items">
-          <span class="tool-tag">Rust</span>
-          <span class="tool-tag">Smithay</span>
-          <span class="tool-tag">Drizzle ORM</span>
-          <span class="tool-tag">Cloudflare Workers</span>
-          <span class="tool-tag">Cloudflare R2</span>
-          <span class="tool-tag">Hyperdrive</span>
-          <span class="tool-tag">Neon</span>
-          <span class="tool-tag">Railway</span>
-          <span class="tool-tag">Hostinger</span>
+        <div class="stack-items">
+          {exploring.map((tool) => (
+            <span class="stack-item">
+              {tool.icon && (
+                <svg class="stack-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d={tool.icon.path} />
+                </svg>
+              )}
+              <span>{tool.name}</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>
-
     <section class="section contact" id="contact">
       <div class="eyebrow">05 / Kontak</div>
       <h2 class="section-heading">Ngobrol yuk.</h2>
