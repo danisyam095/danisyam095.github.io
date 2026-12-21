@@ -5,53 +5,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const dateLabel = (date: Date) => date.toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
 ---
 <BaseLayout>
   <main id="home" class="container">
     <section class="hero">
-      <div class="eyebrow">Hello, I'm Dani — 2026</div>
-      <h1>Marketing professional &amp; aspiring web developer.</h1>
-      <p class="hero-copy">I explore ideas, build digital experiences, and create solutions to everyday problems.</p>
-      <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <div class="eyebrow">Halo, saya Dani — 2026</div>
+      <h1>Profesional pemasaran &amp; calon pengembang web.</h1>
+      <p class="hero-copy">Saya mengeksplorasi ide, membangun pengalaman digital, dan menciptakan solusi untuk berbagai kebutuhan sehari-hari.</p>
+      <a class="text-link" href="#contact">Hubungi saya <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="section" id="about">
-      <div class="eyebrow">01 / About</div>
-      <h2 class="section-heading">A little about me.</h2>
+      <div class="eyebrow">01 / Tentang</div>
+      <h2 class="section-heading">Sekilas tentang saya.</h2>
       <div class="prose">
-        <p>I'm Dani, working in marketing while exploring web development. I enjoy learning technology, building useful tools, and turning ideas into practical solutions.</p>
-        <p>My interests include digital products, marketing strategy, software development, and productivity.</p>
+        <p>Saya Dani, bekerja di bidang pemasaran sambil mendalami pengembangan web. Saya senang mempelajari teknologi, membangun alat yang bermanfaat, dan mengubah ide menjadi solusi praktis.</p>
+        <p>Minat saya meliputi produk digital, strategi pemasaran, pengembangan perangkat lunak, dan produktivitas.</p>
       </div>
     </section>
 
     <section class="section" id="work">
-      <div class="eyebrow">02 / Selected work</div>
-      <h2 class="section-heading">Things I've built.</h2>
+      <div class="eyebrow">02 / Proyek pilihan</div>
+      <h2 class="section-heading">Hal yang saya bangun.</h2>
       <div class="project-list">
         <a class="list-item" href="#contact">
-          <span><span class="item-title">Personal CRM</span><span class="item-meta">Customer management · Fullstack application</span></span>
+          <span><span class="item-title">Personal CRM</span><span class="item-meta">Manajemen nasabah · Aplikasi full-stack</span></span>
           <span class="item-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="list-item" href="#contact">
-          <span><span class="item-title">Marketing Workspace</span><span class="item-meta">Productivity · Internal tools</span></span>
+          <span><span class="item-title">Marketing Workspace</span><span class="item-meta">Produktivitas · Aplikasi internal</span></span>
           <span class="item-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="list-item" href="#contact">
-          <span><span class="item-title">Web Experiments</span><span class="item-meta">Development · Learning projects</span></span>
+          <span><span class="item-title">Eksperimen Web</span><span class="item-meta">Pengembangan · Proyek pembelajaran</span></span>
           <span class="item-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
     <section class="section" id="articles">
-      <div class="eyebrow">03 / Articles</div>
-      <h2 class="section-heading">Thoughts &amp; writings.</h2>
+      <div class="eyebrow">03 / Artikel</div>
+      <h2 class="section-heading">Pemikiran &amp; tulisan.</h2>
       {articles.length > 0 ? (
         <div class="article-list">
           {articles.map((article) => (
             <a class="list-item" href={`/articles/${article.id}/`}>
-              <span><span class="item-title">{article.data.title}</span><span class="item-meta">{article.data.category ?? 'Writing'} · {dateLabel(article.data.pubDate)}</span></span>
+              <span><span class="item-title">{article.data.title}</span><span class="item-meta">{article.data.category ?? 'Tulisan'} · {dateLabel(article.data.pubDate)}</span></span>
               <span class="item-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
@@ -59,15 +59,15 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'sho
       ) : (
         <div class="article-list">
           <a class="list-item" href="#contact">
-            <span><span class="item-title">Learning to build useful software</span><span class="item-meta">Development · 5 min read</span></span>
+            <span><span class="item-title">Belajar membangun perangkat lunak yang bermanfaat</span><span class="item-meta">Pengembangan · 5 menit baca</span></span>
             <span class="item-arrow" aria-hidden="true">↗</span>
           </a>
           <a class="list-item" href="#contact">
-            <span><span class="item-title">The intersection of marketing and technology</span><span class="item-meta">Marketing · 4 min read</span></span>
+            <span><span class="item-title">Persimpangan pemasaran dan teknologi</span><span class="item-meta">Pemasaran · 4 menit baca</span></span>
             <span class="item-arrow" aria-hidden="true">↗</span>
           </a>
           <a class="list-item" href="#contact">
-            <span><span class="item-title">Building better personal workflows</span><span class="item-meta">Productivity · 3 min read</span></span>
+            <span><span class="item-title">Membangun alur kerja pribadi yang lebih baik</span><span class="item-meta">Produktivitas · 3 menit baca</span></span>
             <span class="item-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -75,15 +75,15 @@ const dateLabel = (date: Date) => date.toLocaleDateString('en-US', { month: 'sho
     </section>
 
     <section class="section" id="tools">
-      <div class="eyebrow">04 / Tools</div>
-      <h2 class="section-heading">Tools I work with.</h2>
+      <div class="eyebrow">04 / Teknologi</div>
+      <h2 class="section-heading">Teknologi yang digunakan.</h2>
       <p class="tools">SvelteKit · JavaScript · TypeScript · PostgreSQL · Prisma · Git · CSS</p>
     </section>
 
     <section class="section contact" id="contact">
-      <div class="eyebrow">05 / Contact</div>
-      <h2 class="section-heading">Let's connect.</h2>
-      <div class="prose"><p>Have a project, an idea, or just want to talk? Feel free to reach out.</p></div>
+      <div class="eyebrow">05 / Kontak</div>
+      <h2 class="section-heading">Mari terhubung.</h2>
+      <div class="prose"><p>Punya proyek, ide, atau sekadar ingin berdiskusi? Silakan hubungi saya.</p></div>
       <div class="contact-links">
         <a href="mailto:hello.danisyam@gmail.com">Email ↗</a>
         <a href="https://github.com/danisyam095" target="_blank" rel="noreferrer">GitHub ↗</a>
