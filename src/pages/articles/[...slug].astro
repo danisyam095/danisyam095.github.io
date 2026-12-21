@@ -14,9 +14,9 @@ const dateLabel = article.data.pubDate.toLocaleDateString('id-ID', { year: 'nume
 <BaseLayout title={`${article.data.title} — Dani.`} description={article.data.description}>
   <main class="container page-main">
     <article class="article-page">
-      <a class="back-link" href="/articles/">← Semua artikel</a>
+      <a class="back-link" href="/articles/">← Kembali ke tulisan</a>
       <header class="article-header">
-        <div class="eyebrow">{article.data.category ?? 'Artikel'} / {dateLabel}</div>
+        <div class="eyebrow">{article.data.category ?? 'Catatan'} / {dateLabel}</div>
         <h1 class="page-title">{article.data.title}</h1>
         <p class="hero-copy">{article.data.description}</p>
       </header>
