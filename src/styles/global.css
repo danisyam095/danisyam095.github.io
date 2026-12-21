@@ -383,3 +383,76 @@
     transition-duration: .01ms !important;
   }
 }
+
+@layer components {
+  .tools-intro {
+    @apply mb-8 max-w-[610px] text-sm leading-7 text-muted;
+  }
+
+  .tool-groups {
+    @apply mt-8 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2;
+  }
+
+  .tool-group {
+    @apply border-t border-line pt-4;
+  }
+
+  .tool-group-heading {
+    @apply mb-3 flex items-center justify-between gap-3;
+  }
+
+  .tool-group-title {
+    @apply m-0 text-sm font-semibold tracking-[-.02em];
+  }
+
+  .tool-group-index,
+  .tool-group-note {
+    @apply text-[10px] uppercase tracking-[.12em] text-muted;
+  }
+
+  .tool-items {
+    @apply grid grid-cols-2 gap-2;
+  }
+
+  .tool-chip {
+    @apply flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface/60 px-2 py-2 text-[12px] font-medium text-text transition-colors duration-200;
+  }
+
+  .tool-chip:hover {
+    @apply border-accent;
+  }
+
+  .tool-mark {
+    @apply grid size-7 shrink-0 place-items-center rounded bg-line text-[10px] font-bold tracking-[-.04em] text-text;
+  }
+
+  .tool-exploration {
+    @apply mt-8 border-t border-line pt-5;
+  }
+
+  .tool-exploration-items {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .tool-tag {
+    @apply rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors duration-200;
+  }
+
+  .tool-tag:hover {
+    @apply border-accent text-accent;
+  }
+}
+
+@media (max-width: 640px) {
+  .tool-groups {
+    @apply gap-y-6;
+  }
+
+  .tool-items {
+    @apply grid-cols-2;
+  }
+
+  .tool-exploration {
+    @apply mt-7;
+  }
+}
