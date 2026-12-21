@@ -9,14 +9,14 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
-const dateLabel = article.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const dateLabel = article.data.pubDate.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <BaseLayout title={`${article.data.title} — Dani.`} description={article.data.description}>
   <main class="container page-main">
     <article class="article-page">
-      <a class="back-link" href="/articles/">← All articles</a>
+      <a class="back-link" href="/articles/">← Semua artikel</a>
       <header class="article-header">
-        <div class="eyebrow">{article.data.category ?? 'Article'} / {dateLabel}</div>
+        <div class="eyebrow">{article.data.category ?? 'Artikel'} / {dateLabel}</div>
         <h1 class="page-title">{article.data.title}</h1>
         <p class="hero-copy">{article.data.description}</p>
       </header>
