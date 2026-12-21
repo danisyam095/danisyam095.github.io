@@ -389,70 +389,69 @@
     @apply mb-8 max-w-[610px] text-sm leading-7 text-muted;
   }
 
-  .tool-groups {
-    @apply mt-8 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2;
+  .stack-list {
+    @apply mt-8 border-t border-line;
   }
 
-  .tool-group {
-    @apply border-t border-line pt-4;
+  .stack-row {
+    @apply grid grid-cols-1 gap-3 border-b border-line py-5 sm:grid-cols-[136px_minmax(0,1fr)] sm:gap-6 sm:py-6;
   }
 
-  .tool-group-heading {
-    @apply mb-3 flex items-center justify-between gap-3;
+  .stack-label {
+    @apply flex items-center gap-3 sm:items-start;
   }
 
-  .tool-group-title {
-    @apply m-0 text-sm font-semibold tracking-[-.02em];
+  .stack-index {
+    @apply mt-px shrink-0 font-mono text-[10px] tracking-[.08em] text-muted;
   }
 
-  .tool-group-index,
-  .tool-group-note {
-    @apply text-[10px] uppercase tracking-[.12em] text-muted;
+  .stack-label h3 {
+    @apply m-0 text-[13px] font-semibold tracking-[-.015em] text-text;
   }
 
-  .tool-items {
-    @apply grid grid-cols-2 gap-2;
+  .stack-items {
+    @apply flex flex-wrap items-center gap-x-5 gap-y-3;
   }
 
-  .tool-chip {
-    @apply flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface/60 px-2 py-2 text-[12px] font-medium text-text transition-colors duration-200;
+  .stack-item {
+    @apply inline-flex items-center gap-[7px] text-[13px] leading-6 text-muted transition-colors duration-200;
   }
 
-  .tool-chip:hover {
-    @apply border-accent;
+  .stack-item:hover {
+    @apply text-accent;
   }
 
-  .tool-mark {
-    @apply grid size-7 shrink-0 place-items-center rounded bg-line text-[10px] font-bold tracking-[-.04em] text-text;
+  .stack-icon {
+    @apply size-[14px] shrink-0 fill-current opacity-70;
   }
 
-  .tool-exploration {
-    @apply mt-8 border-t border-line pt-5;
+  .stack-item:hover .stack-icon {
+    @apply opacity-100;
   }
 
-  .tool-exploration-items {
-    @apply flex flex-wrap gap-2;
+  .stack-learning {
+    @apply grid grid-cols-1 gap-3 pt-6 sm:grid-cols-[136px_minmax(0,1fr)] sm:gap-6;
   }
 
-  .tool-tag {
-    @apply rounded-full border border-line px-3 py-1.5 text-xs text-muted transition-colors duration-200;
+  .stack-learning .stack-label h3 {
+    @apply text-muted;
   }
 
-  .tool-tag:hover {
-    @apply border-accent text-accent;
-  }
-}
+  @media (max-width: 640px) {
+    .stack-row {
+      @apply gap-3 py-4;
+    }
 
-@media (max-width: 640px) {
-  .tool-groups {
-    @apply gap-y-6;
-  }
+    .stack-label {
+      @apply gap-2;
+    }
 
-  .tool-items {
-    @apply grid-cols-2;
-  }
+    .stack-items {
+      @apply gap-x-4 gap-y-2 pl-5;
+    }
 
-  .tool-exploration {
-    @apply mt-7;
+    .stack-learning .stack-items {
+      @apply pl-5;
+    }
   }
 }
