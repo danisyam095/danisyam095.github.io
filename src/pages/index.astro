@@ -20,6 +20,11 @@ import {
   siNiri,
   siNotion,
   siPostgresql,
+  siSqlite,
+  siPrisma,
+  siMysql,
+  siReact,
+  siAndroidstudio,
   siRailway,
   siRust,
   siShadcnui,
@@ -52,17 +57,18 @@ const stackGroups = [
     title: 'Aplikasi mobile',
     items: [
       { name: 'Flutter', icon: siFlutter },
-      { name: 'Dart', icon: siDart },
-      { name: 'Kotlin', icon: siKotlin },
-      { name: 'Android', icon: siAndroid },
-      { name: 'CameraX' },
+      { name: 'React Native', icon: siReact },
+      { name: 'Android Studio', icon: siAndroidstudio },
     ],
   },
   {
     title: 'Database',
     items: [
       { name: 'PostgreSQL', icon: siPostgresql },
-      { name: 'pgAdmin' },
+      { name: 'SQLite', icon: siSqlite },
+      { name: 'Drizzle', icon: siDrizzle },
+      { name: 'Prisma', icon: siPrisma },
+      { name: 'MySQL', icon: siMysql },
     ],
   },
   {
@@ -180,7 +186,7 @@ const exploring = [
               {group.items.map((tool) => (
                 <span class="stack-item">
                   {tool.icon && (
-                    <svg class="stack-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <svg class="stack-icon" style={`color: #${tool.icon.hex}`} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                       <path d={tool.icon.path} />
                     </svg>
                   )}
